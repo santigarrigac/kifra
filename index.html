@@ -14,7 +14,7 @@
    PICTURE: Silvestre al abrir y al cerrar; en el medio, la pantalla del producto que se usa.
    COLOUR AND TYPE: azul noche #0e1a2e, celeste #8fafe3, azul #4a7fd6, coral sólo para el error. Montserrat.
    LAYOUT: una página por pantalla; en el celular, pregunta arriba y tablero abajo; en proyector, lado a lado. */
-:root{color-scheme:dark;--bg:#0e1a2e;--card:#172640;--soft:#203455;--line:#2d4369;--ink:#fff;--dim:#b3c2dc;--cel:#8fafe3;--pro:#4a7fd6;--fra:#a9c6f5;--cor:#ff8f95;--ok:#7fdcae}
+:root{color-scheme:dark;--bg:#0e1a2e;--card:#172640;--soft:#203455;--line:#2d4369;--ink:#fff;--dim:#b3c2dc;--cel:#8fafe3;--pro:#4a7fd6;--fra:#e08a45;--cor:#ff8f95;--ok:#7fdcae}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
 button,a{font:inherit;color:inherit;touch-action:manipulation}
@@ -89,9 +89,16 @@ main{max-width:1180px;margin:auto;padding:24px 16px 116px}
 .col:nth-last-of-type(-n+2) b{left:auto;right:0;transform:none}.col:first-of-type b{left:0;transform:none}
 .ax{display:flex;margin-top:8px;font-size:13px;color:var(--dim)}.ax span{flex:1;text-align:center;white-space:nowrap;overflow:visible;width:0}
 
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.why{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:8px}.why p{font-size:15px;color:var(--dim)}.why p b{color:#fff}
+.mix{display:flex;gap:2px;height:34px;margin-bottom:6px}.mix i{flex:var(--f) 1 0;background:var(--c);color:#0e1a2e;font-style:normal;font-weight:800;font-size:14px;display:grid;place-items:center;white-space:nowrap;overflow:hidden}.mix i:first-child{border-radius:6px 0 0 6px}.mix i:last-child{border-radius:0 6px 6px 0}
+.mixl{list-style:none;margin:0;padding:0;font-size:14px;color:var(--dim);display:grid;gap:4px}.mixl li{display:flex;gap:8px;align-items:baseline}.mixl li::before{content:"";flex:none;width:11px;height:11px;border-radius:3px;background:var(--c)}
+.old{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.old h3{font-size:16px}.old dl{grid-column:1/-1;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.old dl div{background:var(--bg);border-radius:10px;padding:10px 12px}.old dt{font-size:13px;color:var(--dim)}.old dd{margin:0;font-weight:800;font-size:17px;white-space:nowrap}.old .tag{margin:0}
+.ent{min-height:44px;padding:0 18px;border:1px solid var(--cel);border-radius:22px;font-weight:600;font-size:15px}
+.foot{border-top:1px solid var(--line);padding-top:16px;margin-top:4px}.foot .go{width:100%}
 .boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .box{padding:12px;border-radius:14px;background:var(--bg);border:2px solid var(--line);display:grid;gap:2px}
-.box strong{font-size:clamp(17px,4.9vw,24px);font-weight:800;color:var(--cel);white-space:nowrap;transition:color .6s}
+.box strong{font-size:clamp(17px,4.7vw,28px);font-weight:800;color:var(--cel);white-space:nowrap;transition:color .6s}
 .box small{font-size:13px;color:var(--dim)}.box[aria-pressed=true]{border-color:var(--cel)}.box.hit strong{color:#fff;transition:none}
 .tot{display:flex;justify-content:space-between;align-items:end;margin-bottom:12px}.tot strong{display:block;font-size:clamp(28px,8vw,42px);font-weight:800;line-height:1.1;white-space:nowrap}
 .live{font-size:14px;font-weight:600;white-space:nowrap}.live::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--cor);margin-right:7px;animation:bl 1.6s infinite}
@@ -126,14 +133,15 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100d
 dialog[open]{display:grid;place-items:center;align-content:center;gap:22px;text-align:center}
 .qr{width:min(60vh,78vw);background:#fff;border-radius:20px;padding:18px}.qr svg{display:block;width:100%;height:auto}
 
+@media(max-width:350px){.box strong{font-size:14px}.old dd{font-size:14px}}
 @media(min-width:900px){
  .qrb,.by{display:block}main{padding:44px 24px 130px}
  .sc.act{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}
- .say{position:sticky;top:110px;gap:20px;font-size:19px}.pan{padding:24px}
+ .say{gap:20px;font-size:19px}.pan{padding:24px}
  .intro.act,.end.act{align-items:center;text-align:left}.intro .say,.end .say{justify-items:start;position:static}
  .intro .sil{width:380px;max-height:60svh}.floor{justify-self:center}
- .end .can{width:460px;justify-self:center}.boxes{grid-template-columns:repeat(4,1fr)}.box strong{font-size:18px}.two{grid-template-columns:1fr 1fr;gap:32px}
- #next{flex:none;min-width:300px}.buy{grid-template-columns:1fr auto;align-items:center}.buy .go{width:auto}.ocs{grid-template-columns:1fr 1fr}.say .chips{flex-wrap:wrap;padding:0;border:0}.chat{padding:0;height:min(640px,calc(100svh - 210px));min-height:440px}.ask{padding-top:14px;border-top:1px solid var(--line)}
+ .end .can{width:460px;justify-self:center}.two{grid-template-columns:1fr 1fr;gap:32px}
+ #next{flex:none;min-width:300px}.ocs{grid-template-columns:1fr 1fr}.say .chips{flex-wrap:wrap;padding:0;border:0}.chat{padding:0;height:min(640px,calc(100svh - 210px));min-height:440px}.ask{padding-top:14px;border-top:1px solid var(--line)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
@@ -149,7 +157,7 @@ dialog[open]{display:grid;place-items:center;align-content:center;gap:22px;text-
 <section class="sc intro" id="s-inicio">
   <div class="say">
     <h1>Hoy el negocio de Silvestre lo manejás vos</h1>
-    <p>Tiene ocho locales entre sucursales y franquicias, y muchas preguntas sin respuesta. Usá Kifra para descifrarlas: son seis páginas y cada una le suma una patita a la llave.</p>
+    <p>Tiene ocho locales, entre sucursales y franquicias. Vende bien, pero termina el día sin saber cuánto ganó. Ayudalo a descubrirlo con Kifra: son seis páginas, y cada una le suma una patita a la llave.</p>
     <button class="go" data-go="sucursales">Empezar</button>
     <p class="note">Todos los datos de esta demo son inventados.</p>
   </div>
@@ -158,18 +166,18 @@ dialog[open]{display:grid;place-items:center;align-content:center;gap:22px;text-
 
 <section class="sc" id="s-sucursales">
   <div class="say"><h2>¿Qué local le deja más ganancia?</h2>
-    <p>Acá están ordenados por lo que vendieron en noviembre. El que más vende no siempre es el que más gana. Tocá tu candidato.</p>
+    <p>Centro es el local que más vende. Por eso Silvestre siempre pensó que también era el que más plata le dejaba. ¿Vos qué decís? Tocá el local que creas que gana más.</p>
     <p class="msg" id="m-sucursales" role="status" hidden></p></div>
   <div class="pan">
-    <div class="head"><div class="seg" id="seg-suc" role="group" aria-label="Ordenar por"></div><div class="seg" id="fil-suc" role="group" aria-label="Tipo de local"></div></div>
-    <div class="head"><h3 id="t-suc"></h3><div class="leg"><span style="--c:var(--pro)">Propias</span><span style="--c:var(--fra)">Franquicias</span></div></div>
-    <div class="rank" id="r-suc"></div><dl class="facts" id="f-suc" hidden></dl>
+    <div class="head"><h3 id="t-suc"></h3><div class="seg" id="seg-suc" role="group" aria-label="Qué mostrar"></div></div>
+    <div class="leg" style="margin-bottom:10px"><span style="--c:var(--pro)">Sucursal propia</span><span style="--c:var(--fra)">Franquicia</span></div>
+    <div class="rank" id="r-suc"></div><div id="f-suc" hidden></div>
   </div>
 </section>
 
 <section class="sc" id="s-tiempo">
   <div class="say"><h2>Del año a la hora exacta, en dos toques</h2>
-    <p>Tocá un mes para ver sus días. Después tocá un día para ver sus horas.</p>
+    <p>Antes, Silvestre esperaba una planilla a fin de mes para saber cómo le había ido. Ahora lo mira cuando quiere. Tocá un mes para ver sus días, y después un día para ver sus horas.</p>
     <p class="msg" id="m-tiempo" role="status" hidden></p></div>
   <div class="pan"><div class="crumb" id="crumb"></div><div class="read" id="read"></div>
     <div class="plot"><div class="cols" id="cols"></div><div class="ax" id="ax" aria-hidden="true"></div></div>
@@ -177,36 +185,36 @@ dialog[open]{display:grid;place-items:center;align-content:center;gap:22px;text-
 </section>
 
 <section class="sc" id="s-cajas">
-  <div class="say"><h2>¿Cuánta plata hay ahora en las cajas?</h2>
-    <p>Las ventas van entrando mientras mirás. Tocá una caja para ver cómo cobró y qué salió de ella.</p>
+  <div class="say"><h2 id="h-cajas"></h2><p id="p-cajas"></p>
     <p class="msg" id="m-cajas" role="status" hidden></p>
-    <p class="note">Acá las ventas son simuladas y van más rápido. En Kifra, cada sucursal actualiza sus datos una vez por minuto.</p></div>
-  <div class="pan"><div class="tot"><div><span class="note">Vendido hoy en las cajas abiertas</span><strong id="tot"></strong></div><span class="live">En vivo</span></div>
-    <div class="boxes" id="boxes"></div><div id="boxd"></div></div>
+    <p class="note" id="n-cajas">Acá las ventas son simuladas y van más rápido. En Kifra, cada sucursal actualiza sus datos una vez por minuto.</p></div>
+  <div class="pan"><div id="antes"></div>
+    <div id="vivo"><div class="tot"><div><span class="note">Vendido hoy en las cajas abiertas</span><strong id="tot"></strong></div><span class="live">En vivo</span></div>
+    <div class="boxes" id="boxes"></div><div id="boxd"></div><button class="again" id="volant">Ver cómo lo hacía antes</button></div></div>
 </section>
 
 <section class="sc" id="s-productos">
-  <div class="say"><h2>¿Qué producto le deja más plata?</h2>
-    <p>Están ordenados por unidades vendidas. Pensá en precio, en margen y en cantidad, y tocá tu candidato.</p>
+  <div class="say"><h2>¿Qué producto le deja más ganancia?</h2>
+    <p>Silvestre siempre le puso más atención a lo que más sale. Acá están sus productos, del más vendido al menos vendido. Tocá el que creas que más plata le deja.</p>
     <p class="msg" id="m-productos" role="status" hidden></p></div>
-  <div class="pan"><div class="head"><div class="seg" id="seg-pro" role="group" aria-label="Ordenar por"></div></div>
-    <div class="head"><h3 id="t-pro"></h3></div><div class="rank" id="r-pro"></div><dl class="facts" id="f-pro" hidden></dl></div>
-</section>
-
-<section class="sc" id="s-compras">
-  <div class="say"><h2>¿Qué hay que comprar, y cuánto?</h2>
-    <p>Kifra cruza el stock real con lo que se vende por día, la tendencia y lo que tarda cada proveedor. Ajustá el pedido si querés y generá las órdenes de compra.</p>
-    <p class="msg" id="m-compras" role="status" hidden></p>
-    <p class="note">Un adelanto de lo que viene en Kifra. El envío al ERP acá es simulado.</p></div>
-  <div class="pan" id="buy"></div>
+  <div class="pan"><div class="head"><h3 id="t-pro"></h3><div class="seg" id="seg-pro" role="group" aria-label="Qué mostrar"></div></div>
+    <div class="rank" id="r-pro"></div><div id="f-pro" hidden></div></div>
 </section>
 
 <section class="sc" id="s-asistente">
   <div class="say"><h2>Preguntale a tu negocio</h2>
-    <p>Escribí tu pregunta al asistente de IA, o elegí una.</p></div>
+    <p>Son las once de la noche y a Silvestre le queda una duda. En vez de esperar a mañana, se la pregunta al asistente de IA. Probá vos: elegí una pregunta o escribí la tuya.</p></div>
   <div class="pan chat"><div class="log" id="log" role="log" aria-label="Conversación" tabindex="0"></div>
     <div class="chips" id="chips"></div>
     <form class="ask" id="ask"><input id="q" aria-label="Tu pregunta" placeholder="Escribí tu pregunta" maxlength="200" autocomplete="off"><button>Enviar</button></form></div>
+</section>
+
+<section class="sc" id="s-compras">
+  <div class="say"><h2>¿Qué hay que comprar, y cuánto?</h2>
+    <p>Antes, Silvestre pedía a ojo: a veces se quedaba sin agua y otras le sobraban chicles. Kifra mira cuánto stock queda, cuánto se vende por día y cuánto tarda el proveedor, y le dice cuánto pedir. Revisá producto por producto y, cuando estés conforme, generá las órdenes de compra.</p>
+    <p class="msg" id="m-compras" role="status" hidden></p>
+    <p class="note">Un adelanto de lo que viene en Kifra. El envío al ERP acá es simulado.</p></div>
+  <div class="pan" id="buy"></div>
 </section>
 
 <section class="sc end" id="s-cierre">
@@ -226,10 +234,11 @@ dialog[open]{display:grid;place-items:center;align-content:center;gap:22px;text-
 /* Para editar antes del evento. whatsapp: sólo números con código de país, por ejemplo 549261XXXXXXX. Vacío = sin botón. */
 const CONTACTO={whatsapp:'',texto:'Hola, probé la demo de Kifra en el evento y quiero ver la mía.'};
 
+const sm=(l,k)=>l.reduce((a,x)=>a+x[k],0),by=(l,k)=>[...l].sort((a,b)=>b[k]-a[k]);
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const nf=(n,d=0)=>n.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
-const M=n=>'$ '+nf(n,n<100?1:0)+' M',P=n=>'$ '+nf(Math.round(n)),pc=n=>nf(n)+' %';
-const STOPS=[['sucursales','Locales'],['tiempo','Evolución'],['cajas','Cajas'],['productos','Productos'],['compras','Compras'],['asistente','Asistente']];
+const r1=n=>n.toLocaleString('es-AR',{maximumFractionDigits:n<100?1:0}),mm=n=>'$ '+r1(n)+' millones',M=n=>'$ '+r1(n)+' M',P=n=>'$ '+nf(Math.round(n)),pc=n=>nf(n)+' %';
+const STOPS=[['sucursales','Locales'],['tiempo','Evolución'],['cajas','Cajas'],['productos','Productos'],['asistente','Asistente'],['compras','Compras']];
 const ALL=['inicio',...STOPS.map(s=>s[0]),'cierre'];
 let S={done:{},bets:{}};
 try{S=JSON.parse(sessionStorage.getItem('kifra-evento'))||S}catch{}
@@ -255,31 +264,34 @@ addEventListener('popstate',()=>show(location.hash.slice(1)));addEventListener('
 addEventListener('keydown',e=>{if($('#dlg').open||e.target.matches('input')||e.altKey||e.ctrlKey||e.metaKey)return;const i=ALL.indexOf(cur);if(e.key==='ArrowRight'&&ALL[i+1])go(ALL[i+1]);if(e.key==='ArrowLeft'&&i)go(ALL[i-1])});
 
 /* ---------- rankings con apuesta ---------- */
-const SUC=[['Centro',0,62,21,4],['Norte',0,53,24,2],['Terminal',1,48,33,9],['Sur',0,41,29,6],['Plaza',0,37,26,-3],['Universidad',1,31,30,12],['Oeste',1,24,28,5],['Parque',0,22,18,-7]]
- .map(([n,f,v,m,d])=>({n,f,v,m,d,g:v*m/100,t:v*1e6/(5200+m*35)}));
+/* local, franquicia, ventas en millones, ganancia cada $100, variación, y cuánto de cada $100 es: cigarrillos y recargas, bebidas y golosinas, café y comida */
+const SUC=[['Centro',0,62,21,4,[42,49,9]],['Norte',0,53,24,2,[30,58,12]],['Terminal',1,48,33,9,[16,45,39]],['Sur',0,41,29,6,[25,46,29]],['Plaza',0,37,26,-3,[28,53,19]],['Universidad',1,31,30,12,[15,60,25]],['Oeste',1,24,28,5,[24,52,24]],['Parque',0,22,18,-7,[50,48,2]]]
+ .map(([n,f,v,m,d,x])=>({n,f,v,m,d,x,g:v*m/100}));
+const MIX=[['Cigarrillos y recargas',8,'#9aa8c2'],['Bebidas y golosinas',27,'#4fb8a6'],['Café y comida',50,'#f0d27a']];
 const PRO=[['Gaseosa 500 ml',9800,2100,18],['Alfajor',8600,1100,30],['Agua 500 ml',7400,1300,34],['Cigarrillos',6900,3600,8],['Café para llevar',5200,2400,62],['Chicles',4300,700,40],['Sándwich',3100,4200,45],['Helado',2600,2300,38]]
  .map(([n,u,p,m])=>({n,f:0,u,p,m,v:u*p/1e6,g:u*p*m/1e8}));
-const ranking=(id,data,o)=>{let k=S.bets[id]!=null?'g':o.start,f=-1,sel=S.bets[id]??null;
-  const R=$('#r-'+o.x),F=$('#f-'+o.x),best=data.indexOf([...data].sort((a,b)=>b.g-a.g)[0]);
-  R.innerHTML=data.map((d,i)=>`<button class="row" data-i="${i}" style="--c:var(--${d.f?'fra':'pro'})"><span class="n">${d.n}${d.f?'<small>Franquicia</small>':''}</span><span class="v"></span><span class="b"><i></i></span></button>`).join('');
-  const draw=()=>{const vis=data.map((d,i)=>i).filter(i=>f<0||data[i].f===f).sort((a,b)=>data[b][k]-data[a][k]),mx=data[vis[0]][k];
-    R.style.height=vis.length*54+'px';
-    [...R.children].forEach((r,i)=>{const p=vis.indexOf(i);r.classList.toggle('off',p<0);r.classList.toggle('sel',i===sel);if(p<0)return;r.style.transform=`translateY(${p*54}px)`;r.querySelector('.v').textContent=o.fmt(data[i][k],k);r.querySelector('i').style.width=data[i][k]/mx*100+'%'});
-    $('#t-'+o.x).textContent=o.titles[k];
-    $('#seg-'+o.x).innerHTML=o.keys.map(([a,b])=>`<button data-k="${a}" aria-pressed="${a===k}">${b}</button>`).join('');
-    if(o.fil)$('#fil-suc').hidden=S.bets[id]==null;if(o.fil)$('#fil-suc').innerHTML=[[-1,'Todas'],[0,'Propias'],[1,'Franquicias']].map(([a,b])=>`<button data-f="${a}" aria-pressed="${a===f}">${b}</button>`).join('');
-    F.hidden=sel==null||S.bets[id]==null;if(!F.hidden)F.innerHTML=o.facts(data[sel]).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')};
-  const tell=()=>{const b=S.bets[id];if(b!=null)say(id,o.tell(data[b],data[best],b===best),b===best?'ok':'no')};
-  R.onclick=e=>{const b=e.target.closest('.row');if(!b)return;sel=+b.dataset.i;if(S.bets[id]==null){S.bets[id]=sel;k='g';f=-1;tell();solve(id);scrollTo({top:0})}draw()};
-  $('#seg-'+o.x).onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;if(b.dataset.k==='g'&&S.bets[id]==null){say(id,'Primero elegí tu candidato: tocá uno de la lista.');return}k=b.dataset.k;draw();$(`#seg-${o.x} [data-k=${k}]`).focus({preventScroll:true})};
-  if(o.fil)$('#fil-suc').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;f=+b.dataset.f;if(sel!=null&&f>=0&&data[sel].f!==f)sel=null;draw();$(`#fil-suc [data-f="${f}"]`).focus({preventScroll:true})};
+const dl=l=>`<dl class="facts">${l.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+const ranking=(id,data,o)=>{let k=S.bets[id]!=null?'g':o.start,sel=S.bets[id]??null;
+  const R=$('#r-'+o.x),F=$('#f-'+o.x),G=$('#seg-'+o.x),best=data.indexOf(by(data,'g')[0]);
+  R.innerHTML=data.map((d,i)=>`<button class="row" data-i="${i}" style="--c:var(--${d.f?'fra':'pro'})"><span class="n">${d.n}${d.f?'<span class="sr"> (franquicia)</span>':''}</span><span class="v"></span><span class="b"><i></i></span></button>`).join('');
+  R.style.height=data.length*54+'px';
+  const draw=()=>{const ord=by(data,k),mx=ord[0][k],bet=S.bets[id]!=null;
+    [...R.children].forEach((e,i)=>{const d=data[i];e.classList.toggle('sel',i===sel);e.style.transform=`translateY(${ord.indexOf(d)*54}px)`;e.querySelector('.v').textContent=k==='u'?nf(d.u):M(d[k]);e.querySelector('i').style.width=d[k]/mx*100+'%'});
+    $('#t-'+o.x).textContent=o.titles[k];G.hidden=!bet;
+    G.innerHTML=o.keys.map(([a,b])=>`<button data-k="${a}" aria-pressed="${a===k}">${b}</button>`).join('');
+    F.hidden=!bet||sel==null;if(!F.hidden)F.innerHTML=o.detail(data[sel],data[best])};
+  const tell=()=>{const b=S.bets[id];if(b!=null)say(id,o.tell(data[b],data[best],b===best),b===best?'ok':'')};
+  R.onclick=e=>{const b=e.target.closest('.row');if(!b)return;sel=+b.dataset.i;if(S.bets[id]==null){S.bets[id]=sel;k='g';tell();solve(id);scrollTo({top:0})}draw()};
+  G.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;k=b.dataset.k;draw();G.querySelector(`[data-k=${k}]`).focus({preventScroll:true})};
   draw();tell();return()=>S.bets[id]===best};
-const okSuc=ranking('sucursales',SUC,{x:'suc',start:'v',fil:1,keys:[['v','Ventas'],['g','Margen']],titles:{v:'Ventas de noviembre',g:'Margen bruto de noviembre'},fmt:M,
-  facts:d=>[['Local',d.n],['Ventas',M(d.v)],['Margen bruto',M(d.g)],['Margen sobre ventas',pc(d.m)],['Ticket promedio',P(d.v*1e6/d.t)],['Contra octubre',(d.d>0?'+':'−')+pc(Math.abs(d.d))]],
-  tell:(b,w,ok)=>ok?`<b>Bien visto.</b> ${w.n} vende menos que Centro, pero de cada $ 100 le quedan $ ${w.m}. Tocá cualquier local para ver su detalle.`:`<b>Era ${w.n}.</b> Deja ${M(w.g)} y ${b.n}, ${M(b.g)}. Vende menos que Centro, pero de cada $ 100 le quedan $ ${w.m}. Tocá cualquier local para ver su detalle.`});
-const okPro=ranking('productos',PRO,{x:'pro',start:'u',keys:[['u','Unidades'],['v','Ventas'],['g','Margen']],titles:{u:'Unidades vendidas en noviembre',v:'Ventas de noviembre',g:'Margen bruto de noviembre'},fmt:(n,k)=>k==='u'?nf(n):M(n),
-  facts:d=>[['Producto',d.n],['Unidades',nf(d.u)],['Precio',P(d.p)],['Margen sobre ventas',pc(d.m)],['Margen bruto',M(d.g)]],
-  tell:(b,w,ok)=>(ok?'<b>Acertaste.</b> ':`<b>Era el café.</b> ${b.n} deja ${M(b.g)}. `)+`El café para llevar está quinto en unidades y primero en ganancia, con ${M(w.g)}. Mirá también qué pasa con los cigarrillos: son lo que más factura y casi lo que menos deja.`});
+const mixB=d=>`<p><b>${d.n}</b>, de cada $\u00a0100 que vende:</p><div class="mix">${d.x.map((v,i)=>`<i style="--f:${v};--c:${MIX[i][2]}">${v>5?'$\u00a0'+v:''}</i>`).join('')}</div>`;
+const okSuc=ranking('sucursales',SUC,{x:'suc',start:'v',keys:[['v','Lo que vende'],['g','Lo que gana']],titles:{v:'Ventas de noviembre',g:'Ganancia de noviembre'},
+  detail:(d,w)=>{const c=d===w?SUC[0]:w;return dl([[d.n+' vendió',M(d.v)],['Le quedó',M(d.g)],['De cada $\u00a0100 le quedan','$\u00a0'+d.m],['Contra octubre',(d.d>0?'+':'−')+pc(Math.abs(d.d))]])
+   +`<div class="why"><h3>¿Por qué ${d.n} gana ${d.g<c.g?'menos':'más'} que ${c.n}?</h3><p>Porque no venden lo mismo.</p>${mixB(d)}${mixB(c)}<ul class="mixl">${MIX.map(m=>`<li style="--c:${m[2]}"><span>${m[0]}: de cada $\u00a0100 quedan $\u00a0${m[1]}</span></li>`).join('')}</ul><p>Ganancia es lo que queda de la venta después de pagar la mercadería. Todavía faltan el alquiler y los sueldos.</p></div>`},
+  tell:(b,w,ok)=>`<b>${ok?'¡Acertaste! Es Terminal':'Es Terminal'}, la franquicia de la terminal de ómnibus.</b> En noviembre le dejó ${mm(w.g)}. Centro vendió más que nadie y le dejó ${mm(SUC[0].g)}${ok||b===SUC[0]?'':`. ${b.n}, el que elegiste, ${mm(b.g)}`}.<br><br><b>¿Cómo puede ser?</b> Mucho de lo que vende Centro son cigarrillos y recargas, que casi no dejan ganancia. En Terminal la gente compra café y algo para comer, y ahí queda la mitad. Encima, en pleno centro el alquiler suele ser más caro.<br><br>Tocá cualquier local para compararlo.`});
+const okPro=ranking('productos',PRO,{x:'pro',start:'u',keys:[['u','Unidades'],['v','Ventas'],['g','Ganancia']],titles:{u:'Unidades de noviembre',v:'Ventas de noviembre',g:'Ganancia de noviembre'},
+  detail:d=>dl([[d.n,nf(d.u)+' unidades'],['Se vende a',P(d.p)],['Le queda por unidad',P(d.p*d.m/100)],['Le dejó en el mes',M(d.g)]]),
+  tell:(b,w,ok)=>`<b>${ok?'¡Acertaste! Es el café':'Es el café para llevar'}.</b> De cada café le quedan ${P(w.p*w.m/100)}. De cada gaseosa, que es lo que más sale, apenas ${P(PRO[0].p*PRO[0].m/100)}.<br><br>Y mirá los cigarrillos: es el producto con el que más factura, pero casi no le dejan ganancia. Eso es justo lo que le pasa a Centro.`});
 
 /* ---------- evolución: una sola serie de datos ---------- */
 const DW=['dom','lun','mar','mié','jue','vie','sáb'],DL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -329,8 +341,19 @@ const rC=()=>{$('#tot').textContent=P(CJ.reduce((a,c)=>a+c.v,0));
   $$('.box').forEach((b,i)=>{b.children[1].textContent=P(CJ[i].v);b.children[2].textContent=CJ[i].t+' tickets';b.setAttribute('aria-pressed',i===cs)});
   if(cs==null)return;const c=CJ[cs],eg=c.e.reduce((a,x)=>a+x[1],0),li=(a,b,k='')=>`<li class="${k}"><span>${a}</span><b>${b}</b></li>`;
   $('#boxd').innerHTML=`<div class="two"><div><h3>Cómo cobró la caja ${c.n}</h3><ul class="lst">${MP.map((m,i)=>li(m,P(c.m[i]))).join('')}${li('Ticket promedio',P(c.v/c.t),'sum')}</ul></div><div><h3>Qué tiene que haber en el cajón</h3><ul class="lst">${li('Fondo inicial',P(50000))}${li('Cobrado en efectivo',P(c.m[0]))}${c.e.map(x=>li(x[0],'− '+P(x[1]))).join('')}${li('Efectivo esperado',P(50000+c.m[0]-eg),'sum')}</ul></div></div>`};
-$('#boxes').onclick=e=>{const b=e.target.closest('.box');if(!b)return;cs=+b.dataset.i;rC();say('cajas',`<b>Caja ${CJ[cs].n}, sin llamar a nadie.</b> Si al cerrar el efectivo no coincide con el esperado, la diferencia queda a la vista.`,'ok');solve('cajas')};
-setInterval(()=>{if(cur!=='cajas'||document.hidden)return;const r=Math.random(),i=r<.4?0:r<.7?1:r<.87?2:3,c=CJ[i],v=Math.round((1200+Math.random()**2*14000)/50)*50;let q=Math.random(),m=0;while(q>MW[m]&&m<3)q-=MW[m++];
+/* Cómo era antes: entrar local por local y comparar con el ticket de cierre */
+const ANT=[['Centro',1412600,1412600],['Norte',987400,977400],['Sur',604150,604150],['Oeste',468900,468900]];
+let vivo=!!S.done.cajas,vis=[];
+const rA=()=>{const n=vis.length,fin=n===ANT.length;$('#antes').hidden=vivo;$('#vivo').hidden=!vivo;$('#n-cajas').hidden=!vivo;$('#m-cajas').hidden=true;
+  $('#h-cajas').textContent=vivo?'Ahora ve todas las cajas juntas, en vivo':'¿Cerraron bien las cajas?';
+  $('#p-cajas').textContent=vivo?'Las ventas aparecen mientras pasan, sin entrar a ningún local. Tocá una caja para ver cómo cobró y cuánta plata tiene que haber en el cajón.':'Antes, Silvestre terminaba el día así: entraba al sistema de cada sucursal, buscaba las ventas de la caja y las comparaba a mano con el ticket de cierre. Probalo vos: entrá a cada una.';
+  if(vivo)return;
+  $('#antes').innerHTML=`<div class="head"><h3>Cierre de cajas de anoche</h3><span class="note">${n?`Ya van ${n*15} minutos`:'Son las 23:40'}</span></div>`+ANT.map(([a,v,t],i)=>{const o=vis.includes(i);return`<div class="old"><h3>Caja ${a}</h3>${o?`<span class="tag ${v===t?'g':'r'}">${v===t?'Coincide':'Faltan '+P(v-t)}</span><dl><div><dt>Ventas del sistema</dt><dd>${P(v)}</dd></div><div><dt>Ticket de cierre</dt><dd>${P(t)}</dd></div></dl>`:`<button class="ent" data-i="${i}" aria-label="Entrar a la caja ${a}">Entrar</button>`}</div>`}).join('')+`<div class="foot"><button class="go" id="conk">${fin?'Verlo con Kifra':'Mejor verlo con Kifra'}</button></div>`;
+  if(fin)say('cajas','<b>Una hora para encontrar una diferencia de $\u00a010.000.</b> Y eso todas las noches, con cuatro cajas. Mirá cómo lo hace ahora.','no')};
+$('#antes').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='conk'){vivo=true;solve('cajas');rA();scrollTo({top:0})}else{vis.push(+b.dataset.i);rA();($('#antes .ent')||$('#conk')).focus({preventScroll:true});if(vis.length===ANT.length)scrollTo({top:0})}};
+$('#volant').onclick=()=>{vivo=false;vis=[];rA();scrollTo({top:0})};
+$('#boxes').onclick=e=>{const b=e.target.closest('.box');if(!b)return;cs=+b.dataset.i;rC();say('cajas',`<b>Así está la caja ${CJ[cs].n} en este momento.</b> Cuando cierre, Silvestre ya sabe cuánta plata tiene que haber. Si falta algo, lo ve enseguida y sabe en qué caja fue.`,'ok')};
+setInterval(()=>{if(cur!=='cajas'||!vivo||document.hidden)return;const r=Math.random(),i=r<.4?0:r<.7?1:r<.87?2:3,c=CJ[i],v=Math.round((1200+Math.random()**2*14000)/50)*50;let q=Math.random(),m=0;while(q>MW[m]&&m<3)q-=MW[m++];
   c.v+=v;c.t++;c.m[m]+=v;rC();const b=$$('.box')[i];b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),500)},1900);
 
 /* ---------- compras: stock + tendencia + demora = orden de compra ---------- */
@@ -343,28 +366,27 @@ const sug=()=>STK.forEach(x=>x.q=Math.max(0,Math.ceil((x.d*(cob+x.l)-x.s)/x.b)*x
 const totC=l=>l.reduce((a,x)=>a+x.q*x.c,0),fecha=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'})};
 const tagS=x=>x.dias<x.l?['r','Se corta antes de que llegue']:x.dias<7?['r','Hay que pedir ya']:x.dias>30?['','Sobra stock']:['g','Alcanza por ahora'];
 const rB=()=>{const B=$('#buy'),l=STK.filter(x=>x.q);
-  if(!paso)B.innerHTML=`<div class="buy"><div><span class="note">Pedido sugerido</span><strong id="b-t">${P(totC(STK))}</strong></div><button class="go" id="gen" ${l.length?'':'disabled'}>Generar las OC</button></div>
-   <div class="head"><h3>Comprar para cubrir</h3><div class="seg" role="group" aria-label="Días a cubrir">${[7,14,21].map(c=>`<button data-c="${c}" aria-pressed="${c===cob}">${c} días</button>`).join('')}</div></div>`+
-   STK.map((x,i)=>{const[k,t]=tagS(x);return`<div class="it"><div><h3>${x.n}</h3><p>Quedan <b>${nf(x.s)}</b>, para <b>${nf(x.dias,x.dias<10?1:0)} días</b>. Se venden <b>${nf(x.d)} por día</b> (${x.t>0?'+':x.t<0?'−':''}${pc(Math.abs(x.t))}) y el proveedor tarda <b>${x.l} días</b>.</p><span class="tag ${k}">${t}</span></div><div class="st" role="group" aria-label="Cantidad de ${x.n}"><button data-i="${i}" data-s="-1" aria-label="Un bulto menos">−</button><output>${nf(x.q)}</output><button data-i="${i}" data-s="1" aria-label="Un bulto más">+</button></div></div>`}).join('');
+  if(!paso)B.innerHTML=`<div class="head"><h3>Comprar para cubrir</h3><div class="seg" role="group" aria-label="Días a cubrir">${[7,14,21].map(c=>`<button data-c="${c}" aria-pressed="${c===cob}">${c} días</button>`).join('')}</div></div>`+
+   STK.map((x,i)=>{const[k,t]=tagS(x);return`<div class="it"><div><h3>${x.n}</h3><p>Quedan <b>${nf(x.s)}</b> y se venden <b>${nf(x.d)} por día</b>${x.t?`, un ${pc(Math.abs(x.t))} ${x.t>0?'más':'menos'} que el mes pasado`:''}. Alcanza para <b>${nf(x.dias,x.dias<10?1:0)} días</b> y el proveedor tarda <b>${x.l}</b>.</p><span class="tag ${k}">${t}</span></div><div class="st" role="group" aria-label="Cantidad de ${x.n}"><button data-i="${i}" data-s="-1" aria-label="Un bulto menos">−</button><output>${nf(x.q)}</output><button data-i="${i}" data-s="1" aria-label="Un bulto más">+</button></div></div>`}).join('')+`<div class="foot buy"><div><span class="note">Total del pedido</span><strong id="b-t">${P(totC(STK))}</strong></div><button class="go" id="gen" ${l.length?'':'disabled'}>Generar las órdenes de compra</button></div>`;
   else B.innerHTML=`<div class="buy"><div><span class="note">${paso>1?'Enviado al ERP':'Listo para enviar'}</span><strong>${P(totC(STK))}</strong></div>${paso>1?'':'<button class="go" id="env">Enviar al ERP</button>'}</div><div class="ocs">`+
    PV.map((p,j)=>{const a=l.filter(x=>x.p===j);return a.length?`<article class="oc"><header><div><h3>OC 0001-${String(184+j).padStart(6,'0')}</h3><span class="note">${p}</span></div><span class="tag ${paso>1?'g':''}">${paso>1?'Recibida en el ERP':'Borrador'}</span></header><ul class="lst">${a.map(x=>`<li><span>${nf(x.q)} × ${x.n}</span><b>${P(x.q*x.c)}</b></li>`).join('')}<li class="sum"><span>Total</span><b>${P(totC(a))}</b></li></ul><span class="note">Entrega estimada: ${fecha(Math.max(...a.map(x=>x.l)))}</span></article>`:''}).join('')+`</div><button class="again" id="vol">${paso>1?'Armar otro pedido':'Volver a ajustar'}</button>`};
 $('#buy').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.c){cob=+b.dataset.c;sug();rB();$(`#buy [data-c="${cob}"]`).focus({preventScroll:true})}
   else if(b.dataset.s){const x=STK[b.dataset.i];x.q=Math.max(0,x.q+x.b*b.dataset.s);b.parentNode.children[1].textContent=nf(x.q);$('#b-t').textContent=P(totC(STK));$('#gen').disabled=!totC(STK)}
-  else if(b.id==='gen'){paso=1;rB();say('compras','<b>Una orden por proveedor, lista para revisar.</b> Nadie tuvo que armar una planilla. Ahora enviala al ERP.');scrollTo({top:0})}
-  else if(b.id==='env'){paso=2;rB();say('compras','<b>Las órdenes ya están en el ERP.</b> Desde ahí sigue la gestión de compras de siempre: aprobación, recepción y factura.','ok');solve('compras');scrollTo({top:0})}
+  else if(b.id==='gen'){paso=1;rB();say('compras','<b>Listo: una orden para cada proveedor.</b> Dales una última mirada y envialas al ERP.');scrollTo({top:0})}
+  else if(b.id==='env'){paso=2;rB();say('compras','<b>Las órdenes ya están en el ERP.</b> De ahí en más, la compra sigue como siempre: se aprueba, llega la mercadería y se carga la factura.','ok');solve('compras');scrollTo({top:0})}
   else if(b.id==='vol'){if(paso>1)sug();paso=0;rB();$('#m-compras').hidden=true;scrollTo({top:0})}};
 
 /* ---------- asistente: respuestas preparadas, calculadas con los datos de la demo ---------- */
-const sm=(l,k)=>l.reduce((a,x)=>a+x[k],0),by=(l,k)=>[...l].sort((a,b)=>b[k]-a[k]);
 const QA=[
+ [null,/centro.*(gana|deja|margen|menos)|por que.*centro/,()=>[`Porque de cada $\u00a0100 que vende Centro, <b>$\u00a042 son cigarrillos y recargas</b>, que casi no dejan ganancia. En Terminal son $\u00a016, y en cambio se vende mucho más café y comida.`,'Ventas de noviembre por tipo de producto, en cada local.','sucursales','Comparar los locales']],
  ['¿Qué tengo que comprar esta semana?',/compra|stock|pedido|repon|reposic|quiebre|falta|proveedor|orden/,()=>{const c=STK.filter(x=>x.dias<7).sort((a,b)=>a.dias-b.dias);return[`Hay <b>${c.length} productos</b> con menos de una semana de stock: ${c.map(x=>`${x.n} (${nf(x.dias,1)} días)`).join(', ')}. ${c.filter(x=>x.dias<x.l).map(x=>x.n).join(' y ')} se cortan antes de que llegue el proveedor: empezaría por ahí.`,'Stock actual dividido por la venta diaria, ajustada por la tendencia.','compras','Ver el pedido sugerido']}],
- ['¿Qué locales vienen peor?',/peor|caen|cae\b|baja|cayendo|cayo|problema/,()=>{const c=SUC.filter(x=>x.d<0).sort((a,b)=>a.d-b.d);return[`${c.map(x=>`<b>${x.n}</b> bajó ${pc(-x.d)}`).join(' y ')} contra octubre. Los otros seis locales crecieron. Además, Parque tiene el margen más bajo de la cadena (${pc(18)}): miraría primero ese.`,'Ventas de noviembre contra octubre, por local.','sucursales','Ver los locales']}],
+ ['¿Qué locales vienen peor?',/peor|caen|cae\b|baja|cayendo|cayo|problema/,()=>{const c=SUC.filter(x=>x.d<0).sort((a,b)=>a.d-b.d);return[`${c.map(x=>`<b>${x.n}</b> bajó ${pc(-x.d)}`).join(' y ')} contra octubre. Los otros seis locales crecieron. Empezaría por Parque: además de vender menos, es donde menos te queda, $\u00a018 de cada $\u00a0100, porque la mitad de lo que vende son cigarrillos y recargas.`,'Ventas de noviembre contra octubre, por local.','sucursales','Ver los locales']}],
  ['¿Cuándo conviene reforzar el turno?',/turno|horario|hora\b|horas|\bdia|personal|refor|pico/,()=>[`El <b>${slot(PK)}</b>: es el momento más fuerte de la semana, con ${T(FL[PK])} en promedio. Le sigue el ${slot(FL.indexOf([...FL].sort((a,b)=>b-a)[1]))}.`,'Venta promedio de noviembre por día de la semana y franja de dos horas.']],
- ['¿Qué producto me deja más plata?',/producto|articulo|cafe|gaseosa|cigarr|alfajor|helado/,()=>{const a=by(PRO,'g');return[`<b>${a[0].n}</b>, con ${M(a[0].g)} de margen en noviembre. Después vienen ${a[1].n} (${M(a[1].g)}) y ${a[2].n} (${M(a[2].g)}). Lo que más factura son los cigarrillos, pero dejan apenas ${M(PRO[3].g)}.`,'Unidades por precio por margen de cada producto, noviembre.','productos','Ver los productos']}],
+ ['¿Qué producto me deja más plata?',/producto|articulo|cafe|gaseosa|cigarr|alfajor|helado/,()=>{const a=by(PRO,'g');return[`<b>${a[0].n}</b>, que te dejó ${M(a[0].g)} en noviembre. Después vienen ${a[1].n} (${M(a[1].g)}) y ${a[2].n} (${M(a[2].g)}). Lo que más factura son los cigarrillos, pero dejan apenas ${M(PRO[3].g)}.`,'Lo que queda por unidad, por las unidades vendidas en noviembre.','productos','Ver los productos']}],
  ['¿Cuánto llevan vendido las cajas?',/caja|efectivo|cajon|ahora|\bhoy\b/,()=>{const t=sm(CJ,'v'),e=CJ.reduce((a,c)=>a+c.m[0],0);return[`Las cuatro cajas abiertas llevan vendidos <b>${P(t)}</b>. De eso, ${P(e)} se cobró en efectivo. La que más vendió es la caja ${by(CJ,'v')[0].n}.`,'Ventas de las cajas abiertas, por medio de pago.','cajas','Ver las cajas']}],
- ['¿Cómo vienen las franquicias?',/franquicia|propia/,()=>{const f=SUC.filter(x=>x.f),t=sm(f,'v'),a=sm(SUC,'v');return[`Las tres franquicias vendieron ${M(t)}, el <b>${pc(Math.round(t/a*100))}</b> de la cadena. Su margen es de ${pc(Math.round(sm(f,'g')/t*100))}, contra ${pc(Math.round(sm(SUC.filter(x=>!x.f),'g')/(a-t)*100))} de los locales propios, y las tres crecieron contra octubre.`,'Ventas y margen bruto de noviembre, por tipo de local.','sucursales','Ver los locales']}],
- [null,/gana|margen|deja|rentab|mejor/,()=>{const w=by(SUC,'g');return[`<b>${w[0].n}</b> es el local que más margen deja: ${M(w[0].g)} en noviembre. Le siguen ${w[1].n} (${M(w[1].g)}) y ${w[2].n} (${M(w[2].g)}).`,'Ventas de noviembre por margen de cada local.','sucursales','Ver los locales']}],
+ ['¿Cómo vienen las franquicias?',/franquicia|propia/,()=>{const f=SUC.filter(x=>x.f),t=sm(f,'v'),a=sm(SUC,'v');return[`Las tres franquicias vendieron ${M(t)}, el <b>${pc(Math.round(t/a*100))}</b> de la cadena. De cada $\u00a0100 les quedan $\u00a0${Math.round(sm(f,'g')/t*100)}; a las sucursales propias, $\u00a0${Math.round(sm(SUC.filter(x=>!x.f),'g')/(a-t)*100)}. Las tres vendieron más que en octubre.`,'Ventas y ganancia de noviembre, en franquicias y en sucursales propias.','sucursales','Ver los locales']}],
+ [null,/gana|margen|deja|rentab|mejor/,()=>{const w=by(SUC,'g');return[`<b>${w[0].n}</b> es el local que más te deja: ${M(w[0].g)} en noviembre. Le siguen ${w[1].n} (${M(w[1].g)}) y ${w[2].n} (${M(w[2].g)}).`,'Ventas de noviembre menos el costo de la mercadería, por local.','sucursales','Ver los locales']}],
  ['¿Cómo cerró noviembre?',/noviembre|octubre|\bmes\b|venta|vend|factur|crec/,()=>{const a=MES[11][2],o=MES[10][2];return[`Noviembre cerró en <b>${M(a)}</b>, un ${pc(Math.round((a/o-1)*100))} más que octubre. Fue el mejor mes de los últimos doce.`,'Suma de las ventas de noviembre contra octubre.','tiempo','Ver la evolución']}]];
 const add=(c,h)=>{const d=document.createElement('div');if(c)d.className=c;d.innerHTML=h;$('#log').append(d);$('#log').scrollTop=1e6;return d};
 let busy=0;
@@ -387,7 +409,7 @@ const fin=()=>{const n=STOPS.filter(x=>S.done[x[0]]).length,b=[okSuc(),okPro()].
 $('#again').onclick=()=>{try{sessionStorage.removeItem('kifra-evento')}catch{}try{history.replaceState(null,'','#inicio')}catch{}location.reload()};
 if($('#qr svg')){$('#qrb').hidden=false;$('#qrb').onclick=()=>$('#dlg').showModal();$('#dx').onclick=()=>$('#dlg').close()}
 
-sug();rB();rT();rC();show(location.hash.slice(1));
+sug();rB();rT();rC();rA();show(location.hash.slice(1));
 }
 </script>
 </body>
